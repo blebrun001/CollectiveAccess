@@ -1,0 +1,263 @@
+.archiphes-navbar {
+	min-height: 88px;
+}
+
+.archiphes-brand {
+	display: flex;
+	flex-direction: column;
+	height: auto;
+	padding-top: 18px;
+	padding-bottom: 14px;
+}
+
+.archiphes-title {
+	color: #222;
+	font-size: 27px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.archiphes-subtitle {
+	color: #666;
+	font-size: 12px;
+	letter-spacing: .02em;
+	margin-top: 7px;
+}
+
+.archiphes-navbar .navbar-collapse {
+	padding-top: 17px;
+}
+
+.archiphes-hero {
+	margin: 36px auto 58px;
+	max-width: 900px;
+	text-align: center;
+}
+
+.archiphes-hero h1 {
+	font-size: 38px;
+}
+
+.archiphes-hero > p {
+	font-size: 19px;
+	line-height: 1.55;
+	margin: 22px auto 30px;
+	max-width: 760px;
+}
+
+.archiphes-primary-search {
+	margin: 0 auto;
+	max-width: 720px;
+}
+
+.archiphes-featured {
+	border-top: 1px solid #ddd;
+	padding: 36px 0 55px;
+}
+
+.archiphes-featured-action {
+	padding-top: 24px;
+}
+
+.archiphes-featured-grid,
+.archiphes-results-grid {
+	margin-top: 24px;
+}
+
+.archiphes-card {
+	margin-bottom: 32px;
+}
+
+.archiphes-card-image {
+	align-items: center;
+	background: #f2f2f2;
+	display: flex;
+	height: 235px;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.archiphes-card-image img {
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.archiphes-card h2,
+.archiphes-card h3 {
+	font-size: 19px;
+	line-height: 1.3;
+	margin: 14px 0 6px;
+}
+
+.archiphes-search-page,
+.archiphes-about {
+	min-height: 520px;
+	padding: 30px 0 55px;
+}
+
+.archiphes-search-intro {
+	margin: 80px auto;
+	max-width: 760px;
+	text-align: center;
+}
+
+.archiphes-search-intro h1 {
+	margin-bottom: 30px;
+}
+
+.archiphes-results-search {
+	margin: 20px 0 10px;
+	max-width: 620px;
+}
+
+.archiphes-result-count {
+	color: #666;
+	margin: 20px 0 0;
+}
+
+.archiphes-detail-navigation {
+	border-bottom: 1px solid #ddd;
+	margin-bottom: 30px;
+	padding: 18px 0;
+}
+
+.archiphes-detail-navigation a {
+	display: inline-block;
+	text-align: center;
+}
+
+.archiphes-detail {
+	padding-bottom: 60px;
+}
+
+.archiphes-detail-media img {
+	display: block;
+	height: auto;
+	margin: 0 auto;
+	max-width: 100%;
+}
+
+.archiphes-media-access {
+	border-top: 1px solid #ddd;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 20px;
+	padding-top: 20px;
+}
+
+.archiphes-action,
+.archiphes-action:visited {
+	align-items: center;
+	border: 1px solid #222;
+	border-radius: 2px;
+	display: inline-flex;
+	font-size: 14px;
+	font-weight: 600;
+	gap: 7px;
+	justify-content: center;
+	letter-spacing: 0;
+	line-height: 20px;
+	min-height: 42px;
+	padding: 10px 16px;
+	text-decoration: none;
+	text-transform: none;
+	transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.archiphes-media-access .archiphes-action-primary,
+.archiphes-media-access .archiphes-action-primary:visited {
+	background: #222;
+	border-color: #222;
+	color: #fff;
+}
+
+.archiphes-media-access .archiphes-action-primary:hover,
+.archiphes-media-access .archiphes-action-primary:focus {
+	background: #444;
+	border-color: #444;
+	color: #fff;
+	text-decoration: none;
+}
+
+.archiphes-media-access .archiphes-action-secondary,
+.archiphes-media-access .archiphes-action-secondary:visited {
+	background: #fff;
+	border-color: #888;
+	color: #222;
+}
+
+.archiphes-media-access .archiphes-action-secondary:hover,
+.archiphes-media-access .archiphes-action-secondary:focus {
+	background: #f2f2f2;
+	border-color: #444;
+	color: #111;
+	text-decoration: none;
+}
+
+.archiphes-action:focus {
+	outline: 2px solid #11808d;
+	outline-offset: 2px;
+}
+
+.archiphes-access-note {
+	flex-basis: 100%;
+	color: #666;
+	font-size: 13px;
+	line-height: 1.5;
+	margin: 2px 0 0;
+}
+
+@media (max-width: 480px) {
+	.archiphes-action {
+		width: 100%;
+	}
+}
+
+.archiphes-request-form,
+.archiphes-request-success {
+	min-height: 520px;
+	padding: 32px 0 60px;
+}
+
+.archiphes-request-form .well {
+	margin: 22px 0;
+}
+
+.archiphes-security-answer {
+	max-width: 100px;
+}
+
+.archiphes-collection-name {
+	color: #777;
+	font-size: 15px;
+	letter-spacing: .04em;
+	margin-bottom: 8px;
+	text-transform: uppercase;
+}
+
+.archiphes-metadata {
+	margin-top: 26px;
+}
+
+.archiphes-metadata dt {
+	color: #555;
+	margin-top: 17px;
+}
+
+.archiphes-metadata dd {
+	line-height: 1.5;
+	margin-top: 4px;
+}
+
+.archiphes-footer {
+	border-top: 1px solid #ddd;
+	font-size: 13px;
+	line-height: 1.55;
+	padding: 30px 0 22px;
+}
+
+.archiphes-legal-links {
+	margin-top: 18px;
+}

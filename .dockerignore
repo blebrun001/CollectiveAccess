@@ -1,0 +1,9 @@
+.git
+.DS_Store
+providence-2.0.11.zip
+test-photos
+providence/.git
+pawtucket2/.git
+providence/media
+providence/app/tmp
+providence/app/log

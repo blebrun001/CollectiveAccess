@@ -1,0 +1,7 @@
+.DS_Store
+.env
+providence-2.0.11.zip
+
+# Collection photographs and generated media stay local.
+test-photos/
+providence/uploads/*
