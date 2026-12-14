@@ -5,5 +5,7 @@ test-photos
 providence/.git
 pawtucket2/.git
 providence/media
+providence/vendor
+pawtucket2/vendor
 providence/app/tmp
 providence/app/log

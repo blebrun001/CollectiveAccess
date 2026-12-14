@@ -1,3 +1,4 @@
+FROM composer:2 AS composer
 FROM php:8.4-apache-bookworm
 
 RUN apt-get update \
@@ -36,6 +37,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY providence/ /var/www/html/
+COPY --from=composer /usr/bin/composer /usr/local/bin/composer
 COPY docker/setup.php /var/www/html/setup.php
 COPY docker/providence-media-security.conf /etc/apache2/conf-enabled/archiphes-media-security.conf
 COPY docker/setup-access-review.php /var/www/html/support/bin/setup-access-review.php
@@ -47,7 +49,8 @@ COPY docker/php.ini /usr/local/etc/php/conf.d/collectiveaccess.ini
 
 WORKDIR /var/www/html
 
-RUN mkdir -p app/tmp app/log app/fonts media import uploads \
+RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader \
+    && mkdir -p app/tmp app/log app/fonts media import uploads \
     && chown -R www-data:www-data \
         app/tmp \
         app/log \

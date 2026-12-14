@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
-backup_root=../../90_Archives/Sauvegardes_techniques
+backup_root=${ARCHIPHES_BACKUP_DIR:-"$PWD/backups"}
 mkdir -p "$backup_root"
 backup_dir=$(mktemp -d "$backup_root/collectiveaccess.XXXXXX")
 trap 'echo "Sauvegarde incomplète : $backup_dir" >&2' HUP INT TERM EXIT
