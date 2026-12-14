@@ -1,32 +1,32 @@
 # ArchIPHES
 
-ArchIPHES est un catalogue local pour gérer et consulter l’archive photographique de l’IPHES. Il utilise CollectiveAccess : **Providence** pour les notices et les images, et **Pawtucket** pour la consultation.
+ArchIPHES is a local catalogue for managing and exploring the IPHES photographic archive. It uses CollectiveAccess: **Providence** for records and images, and **Pawtucket** for browsing the catalogue.
 
-## Installation sur Windows
+## Installation on Windows
 
-Installer Git, Docker Desktop et WSL 2 avec Ubuntu, puis activer l’intégration WSL dans Docker Desktop. Télécharger les fichiers `base.sql.gz` et `media.tar.gz` depuis le dossier Drive partagé et les placer dans un même dossier.
+Install Git, Docker Desktop and WSL 2 with Ubuntu, then enable WSL integration in Docker Desktop. Download `base.sql.gz` and `media.tar.gz` from the shared Google Drive folder and place them in the same folder.
 
-Démarrer Docker Desktop, puis ouvrir le terminal Ubuntu et exécuter :
+Start Docker Desktop, open the Ubuntu terminal and run:
 
 ```sh
 git clone https://github.com/blebrun001/CollectiveAccess.git
 cd CollectiveAccess
-./docker/install.sh /chemin/vers/le/dossier/de-sauvegarde
+./docker/install.sh /path/to/backup-folder
 ```
 
-Le dépôt est privé : un accès GitHub est nécessaire. Sous WSL, les fichiers Windows se trouvent dans `/mnt/c/Users/...`. Prévoir de l’espace pour les archives, les données décompressées et Docker. Les identifiants Providence sont transmis séparément. Le script ne remplace pas une installation existante.
+Replace `/path/to/backup-folder` with the path to the folder containing the two downloaded files. The repository is private, so GitHub access is required. In WSL, Windows files are available under `/mnt/c/Users/...`. Allow space for the archives, extracted data and Docker. Providence login details will be shared separately. The script will not replace an existing installation.
 
-## Démarrer et arrêter
+## Starting and stopping
 
-Dans le dossier du dépôt, avec Docker Desktop ouvert :
+In the repository folder, with Docker Desktop running:
 
 ```sh
-docker compose up -d  # démarrer
-docker compose stop   # arrêter sans effacer les données
+docker compose up -d  # start
+docker compose stop   # stop without deleting data
 ```
 
-- Gestion des notices : http://localhost:8082/
-- Consultation du catalogue : http://localhost:8081/
-- Demandes de test : http://localhost:8025/ — aucun courriel n’est envoyé.
+- Manage records: http://localhost:8082/
+- Browse the catalogue: http://localhost:8081/
+- Test requests: http://localhost:8025/ — no emails are sent.
 
-Les notices et images restent sur l’ordinateur et ne sont pas incluses dans Git. Pour les sauvegarder, fermer les sessions de saisie puis exécuter `./docker/backup.sh` et conserver la sauvegarde dans un espace privé et sur un autre support. Ne pas utiliser `docker compose down --volumes` : cette commande efface les données locales.
+Records and images remain on your computer and are not included in Git. To back them up, close editing sessions, run `./docker/backup.sh` and keep the backup in a private location and on a separate device. Do not run `docker compose down --volumes`: this command deletes local data.
