@@ -14,7 +14,7 @@ cd CollectiveAccess
 ./docker/install.sh /path/to/backup-folder
 ```
 
-Replace `/path/to/backup-folder` with the path to the folder containing the two downloaded files. The repository is private, so GitHub access is required. In WSL, Windows files are available under `/mnt/c/Users/...`. Allow space for the archives, extracted data and Docker. Providence login details will be shared separately. The script will not replace an existing installation.
+Replace `/path/to/backup-folder` with the path to the folder containing the two downloaded files. In WSL, Windows files are available under `/mnt/c/Users/...`. Allow space for the archives, extracted data and Docker. Providence login details will be shared separately. The script will not replace an existing installation.
 
 ## Starting and stopping
 
