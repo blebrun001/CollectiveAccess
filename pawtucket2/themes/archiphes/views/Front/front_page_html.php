@@ -3,10 +3,6 @@ require_once __CA_APP_DIR__.'/helpers/archiphesAccessHelpers.php';
 MetaTagManager::setWindowTitle('Archiphes');
 $access_values = caGetUserAccessValues($this->request);
 $public_record_count = ca_objects::find(['deleted' => 0], ['checkAccess' => $access_values, 'returnAs' => 'count']);
-$featured_idnos = ['REDACTED', 'REDACTED', 'REDACTED'];
-$hero_object = ca_objects::find(['idno' => $featured_idnos[0], 'deleted' => 0], ['returnAs' => 'firstModelInstance']);
-$hero_title = $hero_object ? $hero_object->get('ca_objects.preferred_labels.name') : '';
-$hero_image = $hero_object ? archiphesImageTag($this->request, $hero_object, (string)$hero_title) : '';
 // Return visible direct children so every collection can present its own hierarchy.
 $collection_model = new ca_collections();
 $get_subcollections = function ($parent_id) use ($collection_model, $access_values) {
@@ -47,6 +43,22 @@ $atapuerca = ca_collections::find(['idno' => 'ARCHIPHES-ATAPUERCA', 'deleted' =>
 $atapuerca_children = $atapuerca ? $get_subcollections($atapuerca->getPrimaryKey()) : [];
 $abric = ca_collections::find(['idno' => 'ARCHIPHES-ABRIC-ROMANI', 'deleted' => 0], ['returnAs' => 'firstModelInstance']);
 $abric_children = $abric ? $get_subcollections($abric->getPrimaryKey()) : [];
+$get_collection_idnos = function ($collection, $limit) use ($collection_model, $access_values) {
+	if (!$collection) { return []; }
+	$result = $collection_model->getDb()->query(
+		"SELECT o.idno FROM ca_objects o INNER JOIN ca_objects_x_collections r ON r.object_id = o.object_id
+		 WHERE r.collection_id = ? AND o.deleted = 0 AND o.access IN (?) ORDER BY o.object_id LIMIT ".(int)$limit,
+		$collection->getPrimaryKey(), $access_values
+	);
+	$ids = [];
+	while ($result->nextRow()) { $ids[] = $result->get('idno'); }
+	return $ids;
+};
+$featured_idnos = $get_collection_idnos($atapuerca, 3);
+$abric_idnos = $get_collection_idnos($abric, 2);
+$hero_object = $featured_idnos ? ca_objects::find(['idno' => $featured_idnos[0], 'deleted' => 0], ['returnAs' => 'firstModelInstance']) : null;
+$hero_title = $hero_object ? $hero_object->get('ca_objects.preferred_labels.name') : '';
+$hero_image = $hero_object ? archiphesImageTag($this->request, $hero_object, (string)$hero_title) : '';
 ?>
 <section class="archiphes-hero<?= $hero_image ? '' : ' archiphes-hero-text-only'; ?>" aria-labelledby="archive-heading">
 	<div class="archiphes-hero-copy">
@@ -116,7 +128,7 @@ $abric_children = $abric ? $get_subcollections($abric->getPrimaryKey()) : [];
 		</div>
 	</div>
 	<div class="row archiphes-featured-grid">
-<?php if ($abric_children): $render_subcollections($abric_children); else: foreach (['REDACTED', 'REDACTED'] as $idno):
+<?php if ($abric_children): $render_subcollections($abric_children); else: foreach ($abric_idnos as $idno):
 		$t_object = ca_objects::find(['idno' => $idno, 'deleted' => 0], ['returnAs' => 'firstModelInstance']);
 		if (!$t_object) { continue; }
 		$title = $t_object->get('ca_objects.preferred_labels.name');

@@ -41,9 +41,7 @@ COPY --from=composer /usr/bin/composer /usr/local/bin/composer
 COPY docker/setup.php /var/www/html/setup.php
 COPY docker/providence-media-security.conf /etc/apache2/conf-enabled/archiphes-media-security.conf
 COPY docker/setup-access-review.php /var/www/html/support/bin/setup-access-review.php
-COPY docker/seed-archiphes.php /var/www/html/support/bin/seed-archiphes.php
 COPY docker/setup-scanner-field.php /var/www/html/support/bin/setup-scanner-field.php
-COPY docker/migrate-keyword-fields.php /var/www/html/support/bin/migrate-keyword-fields.php
 COPY docker/import-arxiu.php /var/www/html/support/bin/import-arxiu.php
 COPY docker/php.ini /usr/local/etc/php/conf.d/collectiveaccess.ini
 

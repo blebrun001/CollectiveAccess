@@ -23,3 +23,5 @@ test-results/
 
 # Local catalogue backups
 /backups/
+/docker/seed-archiphes.php
+/docker/migrate-keyword-fields.php
