@@ -1,4 +1,7 @@
 <?php
+// API and IIIF do not enforce ArchIPHES media access policies.
+http_response_code(403);
+exit;
 /* ----------------------------------------------------------------------
  * service.php :
  * ----------------------------------------------------------------------

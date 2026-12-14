@@ -8,3 +8,10 @@ providence/uploads/*
 
 # Internal project-framing documents stay local.
 *_BRIEF.md
+/SPEC.md
+/STATUS.md
+
+# UI test dependencies and generated reports.
+node_modules/
+playwright-report/
+test-results/

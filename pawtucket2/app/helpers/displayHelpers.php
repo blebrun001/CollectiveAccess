@@ -3578,20 +3578,14 @@ function caObjectsDisplayDownloadLink($po_request, $pn_object_id = null, $pt_rep
 		}
 	}
 
-	if ($pn_object_id && ($policy_element = $po_request->config->get('archiphes_download_policy_element'))) {
-		$t_policy_object = new ca_objects((int)$pn_object_id);
-		if (!$t_policy_object->isLoaded()) { return false; }
-		$policy = trim((string)$t_policy_object->get("ca_objects.{$policy_element}"));
-		$open_value = (string)$po_request->config->get('archiphes_open_download_value');
-		$restricted_value = (string)$po_request->config->get('archiphes_restricted_download_value');
-		if ($policy === $open_value) {
-			$vn_can_download = true;
-		} elseif ($policy === $restricted_value) {
-			$vn_can_download = $po_request->isLoggedIn() && $po_request->user->canDoAction('can_download_media');
-		} else {
-			$vn_can_download = false;
-		}
-	}
+	if ($pn_object_id) {
+        require_once __CA_APP_DIR__.'/helpers/archiphesAccessHelpers.php';
+        $t_policy_object = new ca_objects((int)$pn_object_id);
+        $vn_can_download = $t_policy_object->isLoaded() && !$t_policy_object->get('deleted') && (!$pt_representation || !$pt_representation->get('deleted')) && archiphesAccessMode($t_policy_object) === 'open_hd';
+    } else {
+        // Bulk download lacks per-record authorization; do not expose it.
+        $vn_can_download = false;
+    }
 
 	$va_types = $o_config->get(['restrictObjectRepresentationDownloadToObjectTypes', 'allow_ca_objects_representation_download_types']);
 	if($pn_object_id && $vn_can_download && is_array($va_types) && sizeof($va_types)){

@@ -37,14 +37,17 @@ RUN apt-get update \
 
 COPY providence/ /var/www/html/
 COPY docker/setup.php /var/www/html/setup.php
+COPY docker/providence-media-security.conf /etc/apache2/conf-enabled/archiphes-media-security.conf
+COPY docker/setup-access-review.php /var/www/html/support/bin/setup-access-review.php
 COPY docker/seed-archiphes.php /var/www/html/support/bin/seed-archiphes.php
-COPY docker/create-watermark.php /usr/local/bin/create-watermark.php
+COPY docker/setup-scanner-field.php /var/www/html/support/bin/setup-scanner-field.php
+COPY docker/migrate-keyword-fields.php /var/www/html/support/bin/migrate-keyword-fields.php
+COPY docker/import-arxiu.php /var/www/html/support/bin/import-arxiu.php
 COPY docker/php.ini /usr/local/etc/php/conf.d/collectiveaccess.ini
 
 WORKDIR /var/www/html
 
-RUN php /usr/local/bin/create-watermark.php /var/www/html/app/assets/watermarks/iphes-cerca.png \
-    && mkdir -p app/tmp app/log app/fonts media import uploads \
+RUN mkdir -p app/tmp app/log app/fonts media import uploads \
     && chown -R www-data:www-data \
         app/tmp \
         app/log \

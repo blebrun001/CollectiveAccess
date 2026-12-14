@@ -42,7 +42,6 @@ COPY pawtucket2/ /var/www/html/
 COPY docker/pawtucket-setup.php /var/www/html/setup.php
 COPY docker/pawtucket-entrypoint.sh /usr/local/bin/pawtucket-entrypoint
 COPY docker/pawtucket-media-security.conf /etc/apache2/conf-enabled/archiphes-media-security.conf
-COPY docker/create-watermark.php /usr/local/bin/create-watermark.php
 COPY docker/php.ini /usr/local/etc/php/conf.d/collectiveaccess.ini
 
 WORKDIR /var/www/html
@@ -65,7 +64,6 @@ RUN composer install \
         app/fonts \
         export \
         vendor/ezyang/htmlpurifier/library/HTMLPurifier/DefinitionCache \
-    && php /usr/local/bin/create-watermark.php /var/www/html/app/assets/watermarks/iphes-cerca.png \
     && chmod +x /usr/local/bin/pawtucket-entrypoint
 
 CMD ["pawtucket-entrypoint"]

@@ -644,6 +644,9 @@ class DetailController extends FindController {
 	 * TODO: make configurable 
 	 */ 
 	public function DownloadMedia() {
+        // Bulk export cannot enforce access for each included record.
+        $this->response->setHTTPResponseCode(403, _t('Cannot download media'));
+        return;
 		if (!caObjectsDisplayDownloadLink($this->request)) {
 			$this->postError(1100, _t('Cannot download media'), 'DetailController->DownloadMedia');
 			return;
@@ -847,11 +850,8 @@ class DetailController extends FindController {
 		
 		//
 		// Perform metadata embedding
-		if ($this->ops_tmp_download_file_path = caEmbedMediaMetadataIntoFile($t_rep, $ps_version)) {
-			$this->view->setVar('version_path', $this->ops_tmp_download_file_path);
-		} else {
-			$this->view->setVar('version_path', $t_rep->getMediaPath('media', $ps_version));
-		}
+        // Preserve the original bytes; catalogue metadata are awaiting review.
+        $this->view->setVar('version_path', $t_rep->getMediaPath('media', $ps_version));
 		$this->render('Details/object_representation_download_binary.php', true);
 	}
 	# -------------------------------------------------------
@@ -1046,6 +1046,9 @@ class DetailController extends FindController {
 	 *
 	 */
 	public function SendShare() {
+        // Sharing bypasses per-image access and is not part of ArchIPHES.
+        $this->response->setHTTPResponseCode(403, _t('Sharing is disabled'));
+        return;
 		$errors = array();
 		$tablename = $this->request->getParameter('tablename', pString);
 		$item_id = $this->request->getParameter('item_id', pInteger);
@@ -1447,6 +1450,9 @@ class DetailController extends FindController {
 	 *		display = The type of media_display.conf display configuration to be used (Eg. "detail", "media_overlay"). [Default is "media_overlay"]
 	 */
 	public function GetMediaOverlay($options=null) {
+        // The generic viewer does not enforce per-image ArchIPHES policies.
+        $this->response->setHTTPResponseCode(403, _t('Cannot view media'));
+        return;
 		$context = $context_str = $this->request->getParameter('context', pString);
 		
 		if ($context == 'gallery') {
@@ -1498,6 +1504,9 @@ class DetailController extends FindController {
 	 * Return media viewer data via AJAX callback for viewers that require it.
 	 */
 	public function GetMediaData() {
+        // The generic viewer does not enforce per-image ArchIPHES policies.
+        $this->response->setHTTPResponseCode(403, _t('Cannot view media'));
+        return;
 		$context = $context_str = $this->request->getParameter('context', pString);
 		
 		if (!($display_type = $this->request->getParameter('display', pString))) { $display_type = 'media_overlay'; }
@@ -1574,6 +1583,9 @@ class DetailController extends FindController {
 	 * binary (for GLTF .bin buffer data)
 	 */
 	public function GetMediaSidecarData() {
+        // The generic viewer does not enforce per-image ArchIPHES policies.
+        $this->response->setHTTPResponseCode(403, _t('Cannot view media'));
+        return;
 		caReturnMediaSidecarData($this->request->getParameter('sidecar_id', pInteger), $this->request->user);
 	}
 	# -------------------------------------------------------

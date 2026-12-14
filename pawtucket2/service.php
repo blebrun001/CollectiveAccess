@@ -1,4 +1,8 @@
 <?php
+// This local catalogue does not expose IIIF or API services. Those endpoints
+// do not enforce ArchIPHES per-record media policies.
+http_response_code(403);
+exit;
 /* ----------------------------------------------------------------------
  * service.php :
  * ----------------------------------------------------------------------

@@ -1,109 +1,32 @@
-# Prototype CollectiveAccess — archives photographiques IPHES-CERCA
+# ArchIPHES · CollectiveAccess local
 
-Installation locale de Providence 2.0.11 sous PHP 8.4 destinée à l’évaluation
-de CollectiveAccess. Le service écoute uniquement sur l’ordinateur local.
+Prototype local destiné à Maria Guillen, à valider sur l’ordinateur de Brice. Les fichiers de pilotage se trouvent dans [le dossier du projet](../../README.md).
 
-## Démarrage
+## Démarrer
 
-1. Ouvrir Docker Desktop.
-2. Dans ce dossier, exécuter `docker compose up -d`.
-3. Ouvrir <http://localhost:8080/install>.
+- Ouvrir Docker Desktop, puis exécuter `docker compose up -d` depuis ce dossier.
+- Catalogue public local : <http://localhost:8081/>.
+- Administration Providence : <http://localhost:8082/> ; les identifiants sont dans le fichier local `.env`, à ne pas partager.
+- Arrêter les services avec `docker compose stop` ; les données sont conservées. Pour appliquer une modification de code : `docker compose up -d --build`.
 
-Le prototype installé utilise le profil `[Example] Visual resources
-collection`. Les identifiants administrateur générés lors de l’installation
-sont conservés dans le fichier local `.env`, exclu de Git.
+## Gérer une photographie
 
-Après l'installation, Providence est accessible à
-<http://localhost:8080/>.
+- Dans Providence, ouvrir sa notice. Le champ **Accès à l’image** propose : image sur demande ; SD visible et HD sur demande ; HD libre.
+- Le champ interne **Vérification de la notice** indique « À vérifier » ou « Vérifiée ». Maria le modifie après contrôle des métadonnées ; il n’apparaît pas sur le site public.
+- Les notices photographiques existantes ont été initialisées en HD libre et « À vérifier ». La notice technique README reste privée.
+- Les demandes sont destinées à `mguillen@iphes.cat`. **En local, Mailpit intercepte les formulaires : aucun courriel ne part vers Internet.** L’interface de test est <http://localhost:8025/>. Ne pas configurer d’envoi réel ni envoyer de courriel sans ordre explicite de Brice.
+- Les TIFF sont affichés en JPEG à leur résolution d’origine et restent téléchargeables dans leur format original. Aucun filigrane n’est ajouté.
 
-## Site public Pawtucket2
+## Sauvegarde et prudence
 
-Pawtucket2 2.0.11 est connecté à la même base et aux mêmes médias que
-Providence. Il démarre avec le reste de l'environnement :
+- Fermer les sessions de saisie, puis exécuter `./docker/backup.sh` : le script copie la base, les médias et les identifiants locaux, puis vérifie les archives. Les volumes Docker ne sont pas inclus dans le dossier du projet.
+- Tester une sauvegarde avec `./docker/verify-restore.sh CHEMIN_DU_DOSSIER` : la base et les médias sont restaurés dans des ressources Docker temporaires isolées, puis leur contenu est compté. Le catalogue actif reste intact.
+- Pour remplacer une installation par une sauvegarde, conserver d’abord une copie de l’état actuel et préparer la restauration séparément. Les archives contiennent des données et des identifiants sensibles : limiter leur accès et conserver une copie sur un autre support.
+- Une sauvegarde antérieure à la migration se trouve dans `../../90_Archives/Sauvegardes_techniques/avant_acces_et_revue/`. Elle contient des données de travail : protéger son accès et en conserver une copie sur un autre support.
+- Le script historique `seed-archiphes.php` réécrit des métadonnées de démonstration ; il est désactivé par défaut et ne doit pas être utilisé pour la gestion courante.
+- Ne pas utiliser `docker compose down --volumes` : cette commande supprime la base et les médias locaux.
 
-1. Exécuter `docker compose up -d --build`.
-2. Ouvrir <http://localhost:8081/>.
+## Vérification
 
-L'installation contient 13 notices : 12 photographies munies d'un média et
-une notice technique `README`, maintenue privée. Les photographies forment
-deux lots de test :
-
-- les cinq notices historiques `353…` utilisent un aperçu public de 1 600 px
-  avec le filigrane `© IPHES-CERCA`; leur HD est réservée aux utilisateurs
-  ayant le rôle `Membre IPHES-CERCA`;
-- les sept notices importées `2026-07-06…` conservent un téléchargement HD
-  public.
-
-Les fichiers `original` ne sont jamais servis directement par Apache sur le
-site public. Ils ne peuvent être obtenus qu'en passant par le contrôleur de
-téléchargement, qui applique la politique `restricted` ou `open_hd`.
-
-Sur les notices restreintes, le bouton **Request the HD image** ouvre un
-formulaire destiné à `archiphes@iphes.cat`. En local, les messages sont
-interceptés par Mailpit et consultables sur <http://localhost:8025/>; aucun
-courriel de test n'est expédié sur Internet.
-
-Seules les notices et représentations marquées comme accessibles au public
-dans Providence sont publiées par Pawtucket2. Le site public utilise le thème
-dédié `archiphes`.
-
-### Initialiser le contenu Archiphes
-
-Après l'import des photographies de test, reconstruire Providence puis
-exécuter le script de peuplement idempotent et générer les aperçus publics :
-
-```sh
-docker compose build providence
-docker compose up -d providence
-docker compose exec -T providence php support/bin/seed-archiphes.php
-docker compose exec -T providence php support/bin/caUtils reprocess-media \
-  --versions=archiphes_public --object_ids=1,2,3,4,5 \
-  --kinds=ca_object_representations
-docker compose exec -T providence php support/bin/caUtils rebuild-search-index \
-  --tables=ca_objects,ca_collections,ca_places
-```
-
-Le script crée la collection `Atapuerca Archive`, ajoute les métadonnées de
-démonstration et retire la notice `README` du site public. Il peut être relancé
-sans créer de doublons.
-
-Après une modification du thème public, reconstruire et recréer Pawtucket :
-
-```sh
-docker compose up -d --build --force-recreate pawtucket
-```
-
-Le filtre anti-robot de Pawtucket est désactivé dans ce prototype local, car
-Docker présente toutes les requêtes de l'ordinateur avec la même adresse IP.
-Le service reste limité à `127.0.0.1`. Pour tester le filtre, définir
-`CA_BAN_HAMMER_ENABLED=1` dans `.env`, puis reconstruire le service Pawtucket.
-
-## Arrêt et redémarrage
-
-- Arrêt : `docker compose stop`
-- Redémarrage : `docker compose start`
-- État : `docker compose ps`
-- Journaux Providence : `docker compose logs -f providence`
-- Journaux Pawtucket2 : `docker compose logs -f pawtucket`
-
-Les données restent conservées après un arrêt.
-
-## Import du premier échantillon
-
-1. Copier 10 à 30 fichiers de test dans `test-photos/`.
-2. Dans Providence, ouvrir **Importer > Médias**.
-3. Sélectionner le dossier `iphes-test`.
-4. Créer une nouvelle notice par fichier et utiliser le nom sans extension
-   comme identifiant.
-5. Créer un ensemble nommé `Échantillon IPHES — test 1`.
-6. Définir les notices et représentations comme non accessibles au public.
-7. Ne pas sélectionner l’option de suppression des médias après import.
-
-## Remise à zéro
-
-La commande suivante supprime la base et les médias du prototype :
-
-`docker compose down --volumes`
-
-Elle ne touche pas aux fichiers placés dans `test-photos/`, mais ne doit être
-utilisée que pour recommencer entièrement le test.
+- `npm run test:ui` lance les tests publics. Les tests des trois modes nécessitent une copie de test et sont désactivés par défaut pour éviter toute modification du catalogue.
+- Tester aussi les champs dans Providence, les accès directs aux médias et le formulaire intercepté par Mailpit avant de valider une modification.
