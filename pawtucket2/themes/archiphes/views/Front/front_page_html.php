@@ -60,7 +60,7 @@ $abric_children = $abric ? $get_subcollections($abric->getPrimaryKey()) : [];
 				<span class="input-group-btn"><button class="btn btn-default" type="submit">Search</button></span>
 			</div>
 		</form>
-		<p class="archiphes-browse-all"><a class="btn btn-default" href="<?= caNavUrl($this->request, '', 'MultiSearch', 'Index', ['search' => '*']); ?>">Browse all photographs <span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></a></p>
+		<p class="archiphes-browse-all"><a class="btn btn-default" href="<?= caNavUrl($this->request, '', 'MultiSearch', 'Index', ['search' => '*']); ?>">Browse all photographs</a></p>
 	</div>
 	<?php if ($hero_image): ?>
 	<figure class="archiphes-hero-visual">
@@ -76,12 +76,12 @@ $abric_children = $abric ? $get_subcollections($abric->getPrimaryKey()) : [];
 <section class="archiphes-featured" aria-labelledby="featured-heading">
 	<div class="row">
 		<div class="col-sm-8">
-			<p class="archiphes-eyebrow">Selected collection</p>
+			
 			<h2 id="featured-heading">Atapuerca Archive</h2>
 			<p>Explore the collections documenting excavation areas, fieldwork and archaeological materials at Atapuerca.</p>
 		</div>
 		<div class="col-sm-4 text-right archiphes-featured-action">
-			<a class="btn btn-default" href="<?= caNavUrl($this->request, '', 'MultiSearch', 'Index', ['search' => 'Atapuerca']); ?>">Explore the collection <span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></a>
+			<a class="btn btn-default" href="<?= caNavUrl($this->request, '', 'MultiSearch', 'Index', ['search' => 'Atapuerca']); ?>">Explore the collection</a>
 		</div>
 	</div>
 	<div class="row archiphes-featured-grid">
@@ -112,7 +112,7 @@ $abric_children = $abric ? $get_subcollections($abric->getPrimaryKey()) : [];
 			<p>Photographs from the Abric Romaní archaeological site.</p>
 		</div>
 		<div class="col-sm-4 text-right archiphes-featured-action">
-			<a class="btn btn-default" href="<?= caNavUrl($this->request, '', 'MultiSearch', 'Index', ['search' => 'Abric Romaní']); ?>">Explore the collection <span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></a>
+			<a class="btn btn-default" href="<?= caNavUrl($this->request, '', 'MultiSearch', 'Index', ['search' => 'Abric Romaní']); ?>">Explore the collection</a>
 		</div>
 	</div>
 	<div class="row archiphes-featured-grid">
@@ -165,7 +165,7 @@ while ($collections->nextRow()):
             <h2 id="<?= $heading_id; ?>"><?= htmlspecialchars($collection_name, ENT_QUOTES, 'UTF-8'); ?></h2>
         </div>
         <div class="col-sm-4 text-right archiphes-featured-action">
-            <a class="btn btn-default" href="<?= htmlspecialchars(caNavUrl($this->request, '', 'MultiSearch', 'Index', ['search' => $collection_name]), ENT_QUOTES, 'UTF-8'); ?>">Explore the collection <span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></a>
+            <a class="btn btn-default" href="<?= htmlspecialchars(caNavUrl($this->request, '', 'MultiSearch', 'Index', ['search' => $collection_name]), ENT_QUOTES, 'UTF-8'); ?>">Explore the collection</a>
         </div>
     </div>
     <div class="row archiphes-featured-grid">

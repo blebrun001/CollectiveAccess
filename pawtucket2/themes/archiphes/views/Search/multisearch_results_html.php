@@ -19,7 +19,7 @@ MetaTagManager::setWindowTitle($search ? 'Archiphes: Search results' : 'Archiphe
 		</form>
 	</div>
 <?php else: ?>
-	<h1>Search results for “<?= htmlspecialchars($search_for_display ?: $search, ENT_QUOTES, 'UTF-8'); ?>”</h1>
+	<h1><?php if ($search === '*'): ?>All photographs<?php else: ?>Search results for “<?= htmlspecialchars($search_for_display ?: $search, ENT_QUOTES, 'UTF-8'); ?>”<?php endif; ?></h1>
 	<form class="archiphes-results-search" role="search" action="<?= caNavUrl($this->request, '', 'MultiSearch', 'Index'); ?>">
 		<label class="sr-only" for="resultsSearchInput">Search the archive</label>
 		<div class="input-group">
