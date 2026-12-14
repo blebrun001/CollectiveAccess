@@ -849,6 +849,32 @@ button,
 	position: static;
 }
 
+.archiphes-footer-logos {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 40px;
+	justify-content: center;
+	margin-bottom: 20px;
+}
+
+.archiphes-footer-logos img {
+	background: #fff;
+	height: auto;
+	max-height: 48px;
+	max-width: min(220px, 70vw);
+	object-fit: contain;
+}
+
+.archiphes-footer-info {
+	font-size: 12px;
+	text-align: center;
+}
+
+.archiphes-footer-info p {
+	margin-bottom: 6px;
+}
+
 #footer.archiphes-footer strong {
 	color: var(--archive-legacy-2);
 	display: block;
